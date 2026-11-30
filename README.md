@@ -5,6 +5,11 @@
 <h3 align="center">One-click replication for viral short videos.<br/>Deconstruct the script. Keep the structure. Ship 10 variants.</h3>
 
 <p align="center">
+  <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=123456&amp;theme=light" alt="Featured on Product Hunt" width="250" height="55" />
+</p>
+
+
+<p align="center">
   <a href="#quickstart"><strong>Quickstart</strong></a> ·
   <a href="#case-studies"><strong>Case studies</strong></a> ·
   <a href="#agent-native-by-design"><strong>Agent</strong></a> ·

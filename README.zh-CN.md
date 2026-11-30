@@ -5,6 +5,11 @@
 <h3 align="center">一键复刻爆款短视频。<br/>拆解脚本，保留结构，批量出 10 个变体。</h3>
 
 <p align="center">
+  <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=123456&amp;theme=light" alt="Featured on Product Hunt" width="250" height="55" />
+</p>
+
+
+<p align="center">
   <a href="#快速开始"><strong>快速开始</strong></a> ·
   <a href="#案例"><strong>案例</strong></a> ·
   <a href="#agent-native"><strong>Agent</strong></a> ·
