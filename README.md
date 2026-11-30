@@ -5,7 +5,9 @@
 <h3 align="center">One-click replication for viral short videos.<br/>Deconstruct the script. Keep the structure. Ship 10 variants.</h3>
 
 <p align="center">
-  <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=123456&amp;theme=light" alt="Featured on Product Hunt" width="250" height="55" />
+  <a href="https://www.producthunt.com/products/lynote-ai-study-agent?launch=lynote-ai-study-agent" target="_blank" rel="noopener noreferrer">
+    <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1324034&amp;theme=light" alt="Lynote AI Study Agent on Product Hunt" width="250" height="55" />
+  </a>
 </p>
 
 
