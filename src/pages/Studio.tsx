@@ -261,6 +261,7 @@ function StudioBody() {
   const [dirty, setDirty] = useState(false);
   const [generatingVariants, setGeneratingVariants] = useState(false);
   const [revealed, setRevealed] = useState(startStep >= 3 ? 10 : 0);
+  const [compareIds, setCompareIds] = useState<string[]>(initial.variants.slice(0, 2).map((variant) => variant.id));
   const [dimensions, setDimensions] = useState<string[]>(['钩子', '人群', '场景']);
   const [toast, setToast] = useState('');
   const timers = useRef<number[]>([]);
@@ -318,6 +319,7 @@ function StudioBody() {
   const switchCase = (id: string) => {
     clearTimers();
     setCaseId(id);
+    setCompareIds(getCase(id).variants.slice(0, 2).map((variant) => variant.id));
     setUrl(getCase(id).demoUrl);
     setPhase('idle');
     setStep(1);
@@ -774,6 +776,14 @@ function StudioBody() {
                         <VariantCover study={study} index={index} hook={variant.hook} />
                         <div className="variant-info">
                           <b>{variant.angle} · {variant.audience}</b>
+                          <label style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 10 }}>
+                            <input type="checkbox" aria-label={`比较变体 ${variant.id}`}
+                              checked={compareIds.includes(variant.id)}
+                              disabled={!compareIds.includes(variant.id) && compareIds.length >= 3}
+                              onChange={() => setCompareIds((ids) => ids.includes(variant.id)
+                                ? ids.filter((id) => id !== variant.id) : [...ids, variant.id])} />
+                            加入比较
+                          </label>
                           <span>
                             <span>{variant.tag}</span>
                             <em>{money(variant.cost)}</em>
@@ -782,6 +792,23 @@ function StudioBody() {
                       </div>
                     ))}
                   </div>
+                  <section aria-label="变体并排比较" style={{ marginTop: 24 }}>
+                    <h3 className="h3">变体并排比较</h3>
+                    <p className="hint">选择最多 3 条。以下为脚本预览：沿用复刻脚本，仅将首句替换为所选钩子；成本均为演示估算，不代表新成片已渲染。</p>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 16, marginTop: 16 }}>
+                      {study.variants.slice(0, revealed).filter((variant) => compareIds.includes(variant.id)).map((variant) => (
+                        <article className="panel panel-pad" key={variant.id}>
+                          <div className="sheet-label"><span>{variant.id.toUpperCase()}</span><span>{money(variant.cost)} · 预估</span></div>
+                          <h4 style={{ margin: '12px 0' }}>{variant.hook}</h4>
+                          <p className="hint">{variant.angle} · {variant.audience}</p>
+                          <ol style={{ paddingLeft: 20, lineHeight: 1.8 }}>
+                            {study.replica.script.map((line, index) => <li key={line.time}><span className="mono">{line.time}</span> {index === 0 ? variant.hook : line.line}</li>)}
+                          </ol>
+                        </article>
+                      ))}
+                    </div>
+                    {!compareIds.length && <p className="hint">请勾选要比较的变体。</p>}
+                  </section>
                   {generatingVariants && revealed < study.variants.length && (
                     <p className="hint" style={{ marginTop: 14 }}>
                       正在生成 {revealed}/{study.variants.length} 条…
