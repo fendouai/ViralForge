@@ -322,7 +322,7 @@ machine-readable artifacts at every step.
 | Surface | What the agent gets | Entry point |
 | --- | --- | --- |
 | **Skill** | Workflow rules, output style, guardrails | [`skills/viralforge/SKILL.md`](./skills/viralforge/SKILL.md) |
-| **MCP** | `list_cases`, `get_case`, `analyze_video`, `build_project` | [`mcp/server.mjs`](./mcp/server.mjs) |
+| **MCP** | `list_cases`, `get_case`, `analyze_video`, `build_project`, `publish_variant` (optional) | [`mcp/server.mjs`](./mcp/server.mjs) |
 | **CLI** | Deterministic local analysis and reports | `viralforge analyze / report / render` |
 | **Artifacts** | DNA JSON, VFML project, variants CSV, cost ledger | `dna.json`, `project.vfml.json` |
 
@@ -375,6 +375,18 @@ viralforge cases
 viralforge render glow
 ```
 
+### Optional: publish variants for a real A/B test
+
+`publish_variant` (MCP) and `viralforge publish` (CLI) post one rendered variant to TikTok, Reels,
+Shorts and other platforms through [Upload-Post](https://www.upload-post.com). Off by default: it
+needs `UPLOAD_POST_API_KEY` and `UPLOAD_POST_USER` in the server/CLI env (never a `VITE_*` variable),
+shows a preview first and only posts on `confirm: true` / `--yes`. Every post is labeled
+AI-generated and carries the variant id as `external_id`, so results map back to the variant matrix.
+
+```bash
+viralforge publish ./out/g3.mp4 --variant g3 --title "<variant hook>" --platforms tiktok,youtube --yes
+```
+
 ---
 
 ## Quickstart
@@ -418,6 +430,7 @@ node cli/viralforge.mjs report dna.json
 | Python 3.9+ / numpy / opencv-python-headless | Optional | `viralforge analyze` |
 | Chromium (Playwright) | Optional | `npm run render`, E2E tests |
 | Model / platform API keys | No | — |
+| Upload-Post API key | Optional | `publish_variant` / `viralforge publish` only (server/CLI env) |
 
 The app never reads `OPENAI_API_KEY`, `DASHSCOPE_API_KEY`, platform cookies, or any `VITE_*` secret.
 Setup and troubleshooting: [`docs/en/LOCAL-SETUP.md`](./docs/en/LOCAL-SETUP.md).

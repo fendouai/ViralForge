@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { publishVariant } from '../mcp/publish.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -20,12 +21,17 @@ Usage:
   viralforge report <dna.json>                  Print a Markdown report card
   viralforge cases                              List demo cases
   viralforge render <case-id>                   Re-render a demo film (needs dev server)
+  viralforge publish <video> --variant <id> --title <hook> --platforms tiktok,youtube
+                     [--description <text>] [--schedule <ISO-8601>] [--timezone <IANA>]
+                     [--private] [--yes]          Optional: publish one variant via Upload-Post
   viralforge help
 
 Notes:
   · analyze uses OpenCV + numpy; no API key required.
   · render requires FFmpeg and a running Vite dev server (npm run dev).
   · This CLI never downloads platform videos; pass a local file you own.
+  · publish is optional and off by default: it needs UPLOAD_POST_API_KEY and UPLOAD_POST_USER,
+    prints a preview, and only posts with --yes. Posts are labeled AI-generated.
 `);
 }
 
@@ -99,11 +105,51 @@ function render(args) {
   process.exit(result.status ?? 1);
 }
 
+async function publish(args) {
+  const flag = (name) => {
+    const index = args.indexOf(name);
+    if (index < 0) return undefined;
+    const value = args[index + 1];
+    if (!value || value.startsWith('--')) {
+      console.error(`Missing value for ${name}.`);
+      process.exit(2);
+    }
+    return value;
+  };
+  const valued = new Set(['--variant', '--title', '--platforms', '--description', '--schedule', '--timezone']);
+  const video = args.find((arg, index) => !arg.startsWith('--') && !valued.has(args[index - 1]));
+  let result;
+  try {
+    result = await publishVariant({
+      video,
+      variantId: flag('--variant'),
+      title: flag('--title'),
+      description: flag('--description'),
+      platforms: (flag('--platforms') ?? '').split(',').filter(Boolean),
+      scheduledDate: flag('--schedule'),
+      timezone: flag('--timezone'),
+      visibility: args.includes('--private') ? 'private' : undefined,
+      confirm: args.includes('--yes'),
+    });
+  } catch (err) {
+    console.error(err?.message ?? err);
+    process.exit(2);
+  }
+  if (result.status === 'preview') {
+    console.log(JSON.stringify(result.plan, null, 2));
+    console.log('\nPreview only. Re-run with --yes to publish.');
+    return;
+  }
+  console.log(JSON.stringify(result, null, 2));
+  if (['rejected', 'rate_limited', 'failed', 'unknown'].includes(result.status)) process.exit(1);
+}
+
 function main() {
   const [, , command = 'help', ...args] = process.argv;
   if (command === 'analyze') return analyze(args);
   if (command === 'report') return report(args);
   if (command === 'render') return render(args);
+  if (command === 'publish') return publish(args);
   if (command === 'cases') {
     for (const item of CASES) {
       console.log(`${item.id.padEnd(6)} ${item.category.padEnd(10)} ${item.title} (${item.duration}s)`);

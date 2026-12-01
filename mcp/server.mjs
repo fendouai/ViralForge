@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import readline from 'node:readline';
+import { PLATFORMS, publishVariant } from './publish.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -83,6 +84,29 @@ const TOOLS = [
       additionalProperties: false,
     },
   },
+  {
+    name: 'publish_variant',
+    description:
+      'Optional: publish one rendered variant via Upload-Post for a real A/B test. Without confirm=true it only returns a preview; ' +
+      'show it to the user first. Needs UPLOAD_POST_API_KEY and UPLOAD_POST_USER in the server env. Always labeled AI-generated; ' +
+      'variantId is sent as external_id. If the result is "unknown" or still processing, do not publish again.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        video: { type: 'string', description: 'Absolute path to the rendered variant file, or an https URL.' },
+        variantId: { type: 'string', description: 'Variant id from the matrix, e.g. "g3". Sent as external_id.' },
+        title: { type: 'string', description: 'Post title/caption, usually the variant hook.' },
+        description: { type: 'string', description: 'Optional long text (YouTube, LinkedIn, Facebook, Pinterest).' },
+        platforms: { type: 'array', items: { type: 'string', enum: PLATFORMS }, minItems: 1 },
+        scheduledDate: { type: 'string', description: 'Optional ISO-8601 time to schedule instead of posting now.' },
+        timezone: { type: 'string', description: 'Optional IANA timezone for scheduledDate, e.g. "Asia/Shanghai".' },
+        visibility: { type: 'string', enum: ['public', 'private'], description: 'private = TikTok SELF_ONLY / YouTube private.' },
+        confirm: { type: 'boolean', description: 'Must be true to actually publish. Omit to get a preview.' },
+      },
+      required: ['video', 'variantId', 'title', 'platforms'],
+      additionalProperties: false,
+    },
+  },
 ];
 
 function text(value) {
@@ -93,7 +117,15 @@ function error(value) {
   return { content: [{ type: 'text', text: String(value) }], isError: true };
 }
 
-function callTool(name, args) {
+async function callTool(name, args) {
+  if (name === 'publish_variant') {
+    try {
+      const result = await publishVariant(args);
+      return ['rejected', 'rate_limited', 'failed'].includes(result.status) ? { ...text(result), isError: true } : text(result);
+    } catch (err) {
+      return error(err?.message ?? err);
+    }
+  }
   const study = CASES.find((item) => item.id === args?.id || item.id === args?.caseId);
   if (name === 'list_cases') return text(CASES);
   if (name === 'get_case') {
@@ -153,7 +185,7 @@ function send(message) {
 }
 
 const rl = readline.createInterface({ input: process.stdin, terminal: false });
-rl.on('line', (line) => {
+rl.on('line', async (line) => {
   if (!line.trim()) return;
   let message;
   try {
@@ -186,7 +218,7 @@ rl.on('line', (line) => {
       return;
     }
     if (method === 'tools/call') {
-      const result = callTool(params?.name, params?.arguments ?? {});
+      const result = await callTool(params?.name, params?.arguments ?? {});
       send({ jsonrpc: '2.0', id, result });
       return;
     }

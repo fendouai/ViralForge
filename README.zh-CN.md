@@ -283,7 +283,7 @@ ViralForge 不是「UI 旁边挂个 API」。整套工作台本身就是一组 A
 | 入口 | Agent 得到什么 | 位置 |
 | --- | --- | --- |
 | **Skill** | 工作流、输出风格、边界与合规约束 | [`skills/viralforge/SKILL.md`](./skills/viralforge/SKILL.md) |
-| **MCP** | `list_cases`、`get_case`、`analyze_video`、`build_project` | [`mcp/server.mjs`](./mcp/server.mjs) |
+| **MCP** | `list_cases`、`get_case`、`analyze_video`、`build_project`、`publish_variant`（可选） | [`mcp/server.mjs`](./mcp/server.mjs) |
 | **CLI** | 可复现的本地分析、报告与渲染 | `viralforge analyze / report / render` |
 | **产物** | DNA JSON、VFML 工程、变体 CSV、成本账单 | `dna.json`、`project.vfml.json` |
 
@@ -332,6 +332,17 @@ viralforge cases
 viralforge render glow
 ```
 
+### 可选：发布变体做真实 A/B 测试
+
+`publish_variant`（MCP）和 `viralforge publish`（CLI）通过 [Upload-Post](https://www.upload-post.com)
+把一个已渲染的变体发布到 TikTok、Reels、Shorts 等平台。默认关闭：需要在服务端 / CLI 环境变量中设置
+`UPLOAD_POST_API_KEY` 和 `UPLOAD_POST_USER`（不使用任何 `VITE_*` 变量），先显示预览，只有
+`confirm: true` / `--yes` 时才发布。每条发布都带 AI 生成标识，并以变体 ID 作为 `external_id`，结果可回溯到变体矩阵。
+
+```bash
+viralforge publish ./out/g3.mp4 --variant g3 --title "<变体钩子>" --platforms tiktok,youtube --yes
+```
+
 ---
 
 ## 快速开始
@@ -372,6 +383,7 @@ node cli/viralforge.mjs report dna.json
 | Python 3.9+ / numpy / opencv-python-headless | 可选 | `viralforge analyze` |
 | Chromium（Playwright） | 可选 | 重新渲染、E2E 测试 |
 | 模型 / 平台 API Key | 否 | — |
+| Upload-Post API Key | 可选 | 仅 `publish_variant` / `viralforge publish`（服务端 / CLI 环境变量） |
 
 代码不读取 `OPENAI_API_KEY`、`DASHSCOPE_API_KEY`、平台 Cookie 或任何 `VITE_*` 密钥。
 详细说明见 [`docs/LOCAL-SETUP.md`](./docs/LOCAL-SETUP.md)。
