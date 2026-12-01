@@ -5,18 +5,44 @@
  *
  * Safety rules:
  * - Nothing is published unless the caller passes confirm=true; otherwise a preview is returned.
- * - Every post carries the AI-generated label (is_ai_generated=true) and the variant id as
- *   external_id, so results can be traced back to the variant matrix.
+ * - Every post asks for the AI-generated disclosure (is_ai_generated=true) and carries the variant
+ *   id as external_id, so results can be traced back to the variant matrix. What that disclosure
+ *   does differs per platform: see AI_DISCLOSURE below and
+ *   https://docs.upload-post.com/guides/ai-content-labeling (the provider's contract).
+ * - Private mode is only offered where the API has a private setting (PRIVATE_PLATFORMS); any other
+ *   selection is rejected before a preview or a request.
  * - A deterministic request_id doubles as Idempotency-Key. Only 400/401/403/422 are a definitive
- *   rejection; a 5xx, a network error or an unreadable 2xx is checked against the status endpoint
- *   and never retried blindly (that could publish twice).
+ *   rejection; a 5xx, a network error, a timeout or an unreadable 2xx is checked against the status
+ *   endpoint and never retried blindly (that could publish twice).
+ * - Every network call has a deadline (AbortController), so a stalled upload or status response
+ *   cannot hang the MCP server or the CLI.
  */
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
 export const PLATFORMS = ['tiktok', 'instagram', 'youtube', 'facebook', 'x', 'threads', 'linkedin', 'pinterest', 'bluesky'];
+/** Platforms where Upload-Post exposes a private setting: TikTok privacy_level, YouTube privacyStatus. */
+export const PRIVATE_PLATFORMS = ['tiktok', 'youtube'];
+/**
+ * What is_ai_generated=true does on each platform, per https://docs.upload-post.com/guides/ai-content-labeling
+ * (and docs/api/upload-video). Facebook only has a Reels field, sent explicitly. Platforms marked
+ * "none" have no API-level label: they may still label C2PA/IPTC-tagged media on their own.
+ */
+export const AI_DISCLOSURE = {
+  tiktok: 'is_aigc: "Creator labeled as AI-generated" tag (Direct Post)',
+  youtube: 'containsSyntheticMedia: altered/synthetic content disclosure',
+  instagram: 'is_ai_generated flag stored on the post; Meta decides how the "AI info" label is shown',
+  x: 'made_with_ai: AI-generated media disclosure',
+  facebook: 'facebook_is_ai_generated: AI label on Reels only',
+  threads: 'none (no API-level label)',
+  linkedin: 'none (no API-level label; C2PA Content Credentials are auto-labeled)',
+  pinterest: 'none (no API-level label; Pinterest detects IPTC/C2PA metadata)',
+  bluesky: 'none (no API-level label)',
+};
 const REJECTED = new Set([400, 401, 403, 422]);
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:\d{2})?$/;
+const MAX_SCHEDULE_MS = 365 * 24 * 3600 * 1000;
 const DONE = new Set(['completed', 'failed']);
 
 function apiBase(env) {
@@ -40,8 +66,48 @@ function fileDigest(file) {
   return hash.digest('hex');
 }
 
+function isValidTimeZone(timezone) {
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: timezone });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** UTC milliseconds of a wall-clock time in an IANA zone (close enough for a range check). */
+function zonedToUtc(parts, timezone) {
+  const guess = Date.UTC(...parts);
+  const wall = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', { timeZone: timezone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      .formatToParts(new Date(guess))
+      .map((part) => [part.type, Number(part.value)]),
+  );
+  const asUtc = Date.UTC(wall.year, wall.month - 1, wall.day, wall.hour, wall.minute, wall.second);
+  return guess - (asUtc - guess);
+}
+
+/** Same rules as the Upload-Post API: ISO-8601, in the future, at most 365 days ahead. */
+function checkSchedule(scheduledDate, timezone, now) {
+  if (timezone && !scheduledDate) throw new Error('timezone only applies to scheduledDate; set both or neither.');
+  if (!scheduledDate) return;
+  const match = ISO_DATE.exec(scheduledDate);
+  if (!match) throw new Error(`scheduledDate must be ISO-8601, e.g. "2030-01-01T10:00:00": got "${scheduledDate}".`);
+  const [, year, month, day, hour, minute, second = '0', offset] = match;
+  const parts = [Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute), Number(second)];
+  const calendar = new Date(Date.UTC(...parts));
+  if (calendar.getUTCMonth() !== parts[1] || calendar.getUTCDate() !== parts[2] || parts[3] > 23 || parts[4] > 59 || parts[5] > 59) {
+    throw new Error(`scheduledDate is not a valid date: "${scheduledDate}".`);
+  }
+  if (timezone && offset) throw new Error('scheduledDate already has a UTC offset; drop it or drop timezone.');
+  if (timezone && !isValidTimeZone(timezone)) throw new Error(`timezone must be an IANA name such as "Asia/Shanghai": got "${timezone}".`);
+  const at = offset ? Date.parse(scheduledDate) : timezone ? zonedToUtc(parts, timezone) : Date.UTC(...parts);
+  if (at <= now) throw new Error(`scheduledDate must be in the future: "${scheduledDate}"${timezone ? ` (${timezone})` : offset ? '' : ' (UTC)'}.`);
+  if (at - now > MAX_SCHEDULE_MS) throw new Error('scheduledDate must be at most 365 days ahead.');
+}
+
 /** Validate input and describe what would be published. Throws on invalid input. */
-export function planPublish(input, env = process.env) {
+export function planPublish(input, env = process.env, now = Date.now()) {
   const video = String(input.video ?? '').trim();
   const variantId = String(input.variantId ?? '').trim();
   const title = String(input.title ?? '').trim();
@@ -55,7 +121,27 @@ export function planPublish(input, env = process.env) {
   if (input.visibility && !['public', 'private'].includes(input.visibility)) {
     throw new Error('visibility must be "public" or "private".');
   }
-  if (!isUrl(video) && !fs.existsSync(video)) throw new Error(`video not found: ${video}`);
+  if (input.visibility === 'private') {
+    const unsupported = platforms.filter((item) => !PRIVATE_PLATFORMS.includes(item));
+    if (unsupported.length) {
+      throw new Error(
+        `private publishing is only supported on ${PRIVATE_PLATFORMS.join(', ')}; ${unsupported.join(', ')} would be public. ` +
+          'Remove those platforms or publish publicly.',
+      );
+    }
+  }
+  const scheduledDate = input.scheduledDate ? String(input.scheduledDate).trim() : '';
+  const timezone = input.timezone ? String(input.timezone).trim() : '';
+  checkSchedule(scheduledDate, timezone, now);
+  if (!isUrl(video)) {
+    let stat;
+    try {
+      stat = fs.statSync(video);
+    } catch {
+      throw new Error(`video not found: ${video}`);
+    }
+    if (!stat.isFile()) throw new Error(`video must be a regular file: ${video}`);
+  }
 
   const videoKey = isUrl(video) ? video : fileDigest(video);
   const requestId = `vf-${createHash('sha256')
@@ -66,8 +152,8 @@ export function planPublish(input, env = process.env) {
         title,
         input.description ?? '',
         platforms,
-        input.scheduledDate ?? '',
-        input.timezone ?? '',
+        scheduledDate,
+        timezone,
         input.visibility ?? 'public',
       ]),
     )
@@ -82,10 +168,10 @@ export function planPublish(input, env = process.env) {
     title,
     description: input.description || null,
     platforms,
-    scheduledDate: input.scheduledDate || null,
-    timezone: input.timezone || null,
+    scheduledDate: scheduledDate || null,
+    timezone: timezone || null,
     visibility: input.visibility || 'public',
-    aiLabel: true,
+    aiDisclosure: Object.fromEntries(platforms.map((item) => [item, AI_DISCLOSURE[item]])),
     requestId,
   };
 }
@@ -106,10 +192,13 @@ async function buildForm(plan) {
     if (plan.timezone) form.append('timezone', plan.timezone);
   }
   if (plan.visibility === 'private') {
-    form.append('privacy_level', 'SELF_ONLY'); // TikTok
-    form.append('privacyStatus', 'private'); // YouTube
+    // planPublish only allows private when every platform is in PRIVATE_PLATFORMS.
+    if (plan.platforms.includes('tiktok')) form.append('privacy_level', 'SELF_ONLY');
+    if (plan.platforms.includes('youtube')) form.append('privacyStatus', 'private');
   }
   form.append('is_ai_generated', 'true');
+  // The cross-platform alias does not reach Facebook; its only documented label is for Reels.
+  if (plan.platforms.includes('facebook')) form.append('facebook_is_ai_generated', 'true');
   form.append('external_id', plan.variantId);
   form.append('request_id', plan.requestId);
   form.append('async_upload', 'true');
@@ -121,6 +210,30 @@ async function readJson(response) {
     return await response.json();
   } catch {
     return null;
+  }
+}
+
+/**
+ * fetch + JSON body with a hard deadline. Aborts the request (AbortController) and also stops
+ * waiting on its own, so even a fetch that ignores the signal cannot hang the caller.
+ * Resolves { response, body }; rejects on network error or timeout.
+ */
+async function fetchJson(fetch, url, init, timeoutMs) {
+  const controller = new AbortController();
+  let timer;
+  const deadline = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      const err = new Error(`no response from Upload-Post within ${timeoutMs} ms`);
+      controller.abort(err);
+      reject(err);
+    }, timeoutMs);
+  });
+  try {
+    const response = await Promise.race([fetch(url, { ...init, signal: controller.signal }), deadline]);
+    const body = await Promise.race([readJson(response), deadline]);
+    return { response, body };
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -144,18 +257,17 @@ function unknownResult(plan, reason) {
 }
 
 async function pollStatus(plan, query, deps) {
-  const { fetch, env, sleep, pollIntervalMs, timeoutMs } = deps;
+  const { fetch, env, sleep, pollIntervalMs, timeoutMs, requestTimeoutMs } = deps;
   const url = `${apiBase(env)}/api/uploadposts/status?${new URLSearchParams(query)}`;
   const started = Date.now();
   let last = null;
   for (;;) {
     try {
-      const response = await fetch(url, { headers: { Authorization: `Apikey ${env.UPLOAD_POST_API_KEY}` } });
-      const body = await readJson(response);
+      const { body } = await fetchJson(fetch, url, { headers: { Authorization: `Apikey ${env.UPLOAD_POST_API_KEY}` } }, requestTimeoutMs);
       if (body?.status && body.status !== 'not_found') last = body;
       if (last && DONE.has(last.status)) break;
     } catch {
-      // transient: keep polling until the deadline
+      // transient or timed out: keep polling until the overall deadline
     }
     if (Date.now() - started >= timeoutMs) break;
     await sleep(pollIntervalMs);
@@ -165,11 +277,13 @@ async function pollStatus(plan, query, deps) {
 
 /**
  * Publish (or preview) one variant. deps are injectable for tests:
- * { fetch, env, sleep, pollIntervalMs, timeoutMs }.
+ * { fetch, env, sleep, now, pollIntervalMs, timeoutMs, uploadTimeoutMs, requestTimeoutMs }.
+ * timeoutMs bounds the whole status polling; uploadTimeoutMs and requestTimeoutMs bound each
+ * upload and status request.
  */
 export async function publishVariant(input, deps = {}) {
   const env = deps.env ?? process.env;
-  const plan = planPublish(input, env);
+  const plan = planPublish(input, env, deps.now ?? Date.now());
   if (!input.confirm) {
     return {
       status: 'preview',
@@ -188,19 +302,25 @@ export async function publishVariant(input, deps = {}) {
     sleep: deps.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms))),
     pollIntervalMs: deps.pollIntervalMs ?? 5000,
     timeoutMs: deps.timeoutMs ?? 120000,
+    uploadTimeoutMs: deps.uploadTimeoutMs ?? 300000,
+    requestTimeoutMs: deps.requestTimeoutMs ?? 15000,
   };
 
+  // Build the form first: a local file error here means nothing was sent, so it is a plain error.
+  const form = await buildForm(plan);
   let response;
   let body = null;
   try {
-    response = await options.fetch(`${apiBase(env)}/api/upload`, {
-      method: 'POST',
-      headers: { Authorization: `Apikey ${env.UPLOAD_POST_API_KEY}`, 'Idempotency-Key': plan.requestId },
-      body: await buildForm(plan),
-    });
-    body = await readJson(response);
+    ({ response, body } = await fetchJson(
+      options.fetch,
+      `${apiBase(env)}/api/upload`,
+      { method: 'POST', headers: { Authorization: `Apikey ${env.UPLOAD_POST_API_KEY}`, 'Idempotency-Key': plan.requestId }, body: form },
+      options.uploadTimeoutMs,
+    ));
   } catch {
+    // Network error or timeout: the upload may have reached Upload-Post. Ask the status endpoint below.
     response = null;
+    body = null;
   }
 
   if (response && REJECTED.has(response.status)) {

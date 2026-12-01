@@ -9,7 +9,9 @@ All notable changes to ViralForge are documented here. This project follows
 
 - **Optional publishing**: MCP tool `publish_variant` and `viralforge publish` post one rendered
   variant via Upload-Post for real A/B tests. Off by default (server/CLI env key), preview before
-  posting, AI-generated label always on, variant id sent as `external_id`.
+  posting, AI-generated disclosure always requested (documented per platform), variant id sent as
+  `external_id`. Private mode only on TikTok/YouTube, schedule validated before upload, and every
+  request has a deadline (a timed-out upload is checked by `request_id`, never re-posted).
 
 ## [0.1.0] — 2026-11-11
 

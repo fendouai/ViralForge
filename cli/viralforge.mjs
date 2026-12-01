@@ -31,7 +31,8 @@ Notes:
   · render requires FFmpeg and a running Vite dev server (npm run dev).
   · This CLI never downloads platform videos; pass a local file you own.
   · publish is optional and off by default: it needs UPLOAD_POST_API_KEY and UPLOAD_POST_USER,
-    prints a preview, and only posts with --yes. Posts are labeled AI-generated.
+    prints a preview, and only posts with --yes. Posts ask for the AI-generated disclosure
+    (effect per platform in the preview). --private is TikTok/YouTube only.
 `);
 }
 

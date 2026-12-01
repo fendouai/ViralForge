@@ -88,7 +88,7 @@ const TOOLS = [
     name: 'publish_variant',
     description:
       'Optional: publish one rendered variant via Upload-Post for a real A/B test. Without confirm=true it only returns a preview; ' +
-      'show it to the user first. Needs UPLOAD_POST_API_KEY and UPLOAD_POST_USER in the server env. Always labeled AI-generated; ' +
+      'show it to the user first. Needs UPLOAD_POST_API_KEY and UPLOAD_POST_USER in the server env. Always asks for the AI-generated disclosure (its effect per platform is listed in the preview); ' +
       'variantId is sent as external_id. If the result is "unknown" or still processing, do not publish again.',
     inputSchema: {
       type: 'object',
@@ -98,9 +98,9 @@ const TOOLS = [
         title: { type: 'string', description: 'Post title/caption, usually the variant hook.' },
         description: { type: 'string', description: 'Optional long text (YouTube, LinkedIn, Facebook, Pinterest).' },
         platforms: { type: 'array', items: { type: 'string', enum: PLATFORMS }, minItems: 1 },
-        scheduledDate: { type: 'string', description: 'Optional ISO-8601 time to schedule instead of posting now.' },
+        scheduledDate: { type: 'string', description: 'Optional ISO-8601 time to schedule instead of posting now: in the future, at most 365 days ahead.' },
         timezone: { type: 'string', description: 'Optional IANA timezone for scheduledDate, e.g. "Asia/Shanghai".' },
-        visibility: { type: 'string', enum: ['public', 'private'], description: 'private = TikTok SELF_ONLY / YouTube private.' },
+        visibility: { type: 'string', enum: ['public', 'private'], description: 'private = TikTok SELF_ONLY / YouTube private; only allowed when every platform is tiktok or youtube.' },
         confirm: { type: 'boolean', description: 'Must be true to actually publish. Omit to get a preview.' },
       },
       required: ['video', 'variantId', 'title', 'platforms'],
