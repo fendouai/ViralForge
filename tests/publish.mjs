@@ -115,6 +115,16 @@ const posts = (calls) => calls.filter((call) => call.init.method === 'POST').len
   assert('scheduled returns job_id', result.status === 'scheduled' && result.jobId === 'job-9' && calls.length === 1);
 }
 
+// Async upload without a schedule may also return job_id: it is not "scheduled", keep polling by request_id.
+{
+  const { fetch, calls } = mockFetch([
+    () => json(200, { success: true, request_id: 'srv-3', job_id: 'job-async' }),
+    () => json(200, { status: 'completed', results: [{ platform: 'tiktok', success: true, post_url: 'https://tiktok.com/v/3' }] }),
+  ]);
+  const result = await publishVariant(INPUT, deps(fetch));
+  assert('async job_id is not scheduled', result.status === 'completed' && calls[1].url.endsWith('status?request_id=srv-3'));
+}
+
 // 4xx -> definitive rejection, no status check, no retry.
 for (const code of [400, 401, 403, 422]) {
   const { fetch, calls } = mockFetch([() => json(code, { message: `nope ${code}` })]);
