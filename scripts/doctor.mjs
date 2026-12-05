@@ -63,7 +63,7 @@ for (const row of rows) {
   const mark = row.ok ? '✓' : row.required ? '✗' : '○';
   console.log(`${mark} ${row.name}  ${row.detail ? `· ${row.detail}` : ''}`);
 }
-console.log('\n外部 API Key：不需要。当前版本不读取任何模型 / 平台 Key。');
+console.log('\n外部 API Key：不需要。当前版本不读取任何模型 / 平台 Key（可选发布除外：UPLOAD_POST_API_KEY）。');
 console.log('启动：npm install && npm run dev   （构建后：npm run build && npm run preview）');
 if (failed) {
   console.error(`\n${failed} 项必需依赖缺失。`);

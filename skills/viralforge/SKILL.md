@@ -38,6 +38,11 @@ recipes and product/character consistency are cloud capabilities (WearAI).
    mark which shots need regeneration.
 6. **Label.** Every output carries an explicit and implicit AI-generated label. Do not swap a
    real person's face. Only use the user's own or licensed avatars.
+7. **Publish (optional).** Only when the user asks to test variants on real platforms. Call
+   `publish_variant` without `confirm` first and show the preview (variant, platforms, title,
+   schedule); publish with `confirm: true` only after the user agrees. It needs
+   `UPLOAD_POST_API_KEY` / `UPLOAD_POST_USER` in the server env. If the result is `unknown` or
+   still processing, never publish again: report the `request_id`.
 
 ## Commands
 
@@ -46,6 +51,7 @@ viralforge analyze <video> --out dna.json   # real local structural analysis
 viralforge report <dna.json>                # Markdown report card
 viralforge cases                            # demo cases
 viralforge render <case-id>                 # re-render a demo film (needs dev server)
+viralforge publish <video> --variant g3 --title "<hook>" --platforms tiktok,youtube [--yes]
 ```
 
 ## MCP tools
@@ -56,6 +62,7 @@ viralforge render <case-id>                 # re-render a demo film (needs dev s
 | `get_case` | Get one case DNA summary + report URL |
 | `analyze_video` | Analyze a local video file |
 | `build_project` | Build a VFML project skeleton |
+| `publish_variant` | Optional: preview, then publish one rendered variant via Upload-Post |
 
 ## VFML contract
 
