@@ -106,6 +106,16 @@ async function main() {
     await page.waitForFunction(() => document.querySelectorAll('.variant-card').length === 10, null, { timeout: 10000 });
     check('10 条变体生成', (await page.locator('.variant-card').count()) === 10);
     check('成本账单可见', await page.getByText('成本账单').first().isVisible());
+    const comparison = page.getByRole('region', { name: '变体并排比较' });
+    check('默认并排比较两条变体', await comparison.locator('article').count() === 2);
+    await page.getByRole('checkbox', { name: '比较变体 g3', exact: true }).check();
+    check('可选择三条变体', await comparison.locator('article').count() === 3);
+    check('比较最多三条', await page.getByRole('checkbox', { name: '比较变体 g4', exact: true }).isDisabled());
+    await page.getByRole('checkbox', { name: '比较变体 g1', exact: true }).uncheck();
+    check('取消比较同步移除列', await comparison.locator('article').count() === 2);
+    check('脚本首句匹配所选钩子', (await comparison.locator('article').first().locator('li').first().innerText()).includes('熬夜到 3 点'));
+    check('比较面板明确演示边界', (await comparison.innerText()).includes('仅将首句替换'));
+
     await page.screenshot({ path: path.join(OUT, 'studio-variants.png') });
 
     const [csvDownload] = await Promise.all([

@@ -47,3 +47,7 @@ First open-source MVP.
 ### License
 
 Apache-2.0. No Hypit code is included or derived. See `NOTICE`.
+
+## Unreleased
+
+- Add side-by-side comparison of up to three demo variants.

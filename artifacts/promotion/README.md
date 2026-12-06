@@ -5,7 +5,13 @@
 
 10.08-second campus original/replica comparisons, with website and AI demo disclosure. Source videos were generated manually in Jimeng. Render again with `node scripts/render-promotion.mjs`.
 
-## Submitted for consideration
+## Latest Awesome campaign status · 2026-12-05
+
+Both ViralForge and Whiteboard AI Tutor have reached **100 cumulative submission PRs each**, across 100 target repositories per project. Submission is not acceptance.
+
+See the [complete verified PR list and merged/open/closed breakdown](AWESOME-PRS-100-2026-12-05.md). The November 23 notes below are historical and refer separately to githubawesome.com.
+
+## Submitted for consideration · historical notes from 2026-11-23
 
 - https://github.com/zhaotoday/awesome-ai-video/issues/40
 - https://github.com/bestaidrama/awesome-ai-video-generators/issues/46
