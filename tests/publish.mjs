@@ -119,6 +119,20 @@ const posts = (calls) => calls.filter((call) => call.init.method === 'POST').len
   assert('valid schedule', planError({ scheduledDate: '2029-06-01T09:00:00', timezone: 'Asia/Shanghai' }) === '');
 }
 
+// Invalid UTC offsets fail both preview and confirmed calls without a request.
+for (const scheduledDate of ['2029-07-01T10:00:00+99:99', '2029-07-01T10:00:00+24:00', '2029-07-01T10:00:00+08:60']) {
+  for (const confirm of [false, true]) {
+    const { fetch, calls } = mockFetch([]);
+    let message = '';
+    try { await publishVariant({ ...INPUT, scheduledDate, confirm }, deps(fetch)); }
+    catch (err) { message = err.message; }
+    assert(`invalid offset ${scheduledDate}, confirm=${confirm}`, /invalid UTC offset/.test(message) && calls.length === 0);
+  }
+}
+for (const scheduledDate of ['2029-07-01T10:00:00Z', '2029-07-01T10:00:00+08:00', '2029-07-01T10:00:00-05:00']) {
+  assert(`valid offset ${scheduledDate}`, planError({ scheduledDate }) === '');
+}
+
 // Payload: Apikey header, idempotency, fields, AI label, external_id.
 {
   const { fetch, calls } = mockFetch([

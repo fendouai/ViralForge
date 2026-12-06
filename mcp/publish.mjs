@@ -101,7 +101,11 @@ function checkSchedule(scheduledDate, timezone, now) {
   }
   if (timezone && offset) throw new Error('scheduledDate already has a UTC offset; drop it or drop timezone.');
   if (timezone && !isValidTimeZone(timezone)) throw new Error(`timezone must be an IANA name such as "Asia/Shanghai": got "${timezone}".`);
+  if (offset && offset !== 'Z' && (Number(offset.slice(1, 3)) > 23 || Number(offset.slice(4, 6)) > 59)) {
+    throw new Error('scheduledDate has an invalid UTC offset.');
+  }
   const at = offset ? Date.parse(scheduledDate) : timezone ? zonedToUtc(parts, timezone) : Date.UTC(...parts);
+  if (!Number.isFinite(at)) throw new Error('scheduledDate is not a valid date.');
   if (at <= now) throw new Error(`scheduledDate must be in the future: "${scheduledDate}"${timezone ? ` (${timezone})` : offset ? '' : ' (UTC)'}.`);
   if (at - now > MAX_SCHEDULE_MS) throw new Error('scheduledDate must be at most 365 days ahead.');
 }
