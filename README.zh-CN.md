@@ -283,7 +283,7 @@ ViralForge 不是「UI 旁边挂个 API」。整套工作台本身就是一组 A
 | 入口 | Agent 得到什么 | 位置 |
 | --- | --- | --- |
 | **Skill** | 工作流、输出风格、边界与合规约束 | [`skills/viralforge/SKILL.md`](./skills/viralforge/SKILL.md) |
-| **MCP** | `list_cases`、`get_case`、`analyze_video`、`build_project` | [`mcp/server.mjs`](./mcp/server.mjs) |
+| **MCP** | `list_cases`、`get_case`、`analyze_video`、`build_project`、`publish_variant`（可选） | [`mcp/server.mjs`](./mcp/server.mjs) |
 | **CLI** | 可复现的本地分析、报告与渲染 | `viralforge analyze / report / render` |
 | **产物** | DNA JSON、VFML 工程、变体 CSV、成本账单 | `dna.json`、`project.vfml.json` |
 
@@ -332,6 +332,33 @@ viralforge cases
 viralforge render glow
 ```
 
+### 可选：发布变体做真实 A/B 测试
+
+`publish_variant`（MCP）和 `viralforge publish`（CLI）通过 [Upload-Post](https://www.upload-post.com)
+把一个已渲染的变体发布到 TikTok、Reels、Shorts 等平台。默认关闭：需要在服务端 / CLI 环境变量中设置
+`UPLOAD_POST_API_KEY` 和 `UPLOAD_POST_USER`（不使用任何 `VITE_*` 变量），先显示预览，只有
+`confirm: true` / `--yes` 时才发布。每条发布都请求 AI 生成声明，并以变体 ID 作为 `external_id`，结果可回溯到变体矩阵。
+每个请求都有超时；上传超时或结果未知时，只按 `request_id` 查询状态，绝不自动重复发布。
+
+AI 声明的实际效果因平台而异（依据 Upload-Post 的
+[AI 内容标识指南](https://docs.upload-post.com/guides/ai-content-labeling)），预览中会列出所选平台的情况：
+
+| 平台 | 发送字段 | 效果 |
+| --- | --- | --- |
+| TikTok | `is_ai_generated` → `is_aigc` | "Creator labeled as AI-generated" 标签（Direct Post） |
+| YouTube | `is_ai_generated` → `containsSyntheticMedia` | 合成 / 修改内容声明 |
+| Instagram | `is_ai_generated` | 标记保存在帖子上，"AI info" 标签如何显示由 Meta 决定 |
+| X | `is_ai_generated` → `made_with_ai` | AI 生成媒体声明 |
+| Facebook | `facebook_is_ai_generated` | 仅 Reels 有 AI 标签 |
+| Threads、LinkedIn、Pinterest、Bluesky | 无 | 没有 API 级标签；部分平台会根据 C2PA/IPTC 元数据自动标识 |
+
+`--private` / `visibility: "private"` 只支持 TikTok（`SELF_ONLY`）和 YouTube（`private`），选择其他平台会在预览前直接拒绝。
+`--schedule` 使用 ISO-8601（带时区偏移，或本地时间加 IANA `--timezone`），必须是未来时间且不超过 365 天。
+
+```bash
+viralforge publish ./out/g3.mp4 --variant g3 --title "<变体钩子>" --platforms tiktok,youtube --yes
+```
+
 ---
 
 ## 快速开始
@@ -372,6 +399,7 @@ node cli/viralforge.mjs report dna.json
 | Python 3.9+ / numpy / opencv-python-headless | 可选 | `viralforge analyze` |
 | Chromium（Playwright） | 可选 | 重新渲染、E2E 测试 |
 | 模型 / 平台 API Key | 否 | — |
+| Upload-Post API Key | 可选 | 仅 `publish_variant` / `viralforge publish`（服务端 / CLI 环境变量） |
 
 代码不读取 `OPENAI_API_KEY`、`DASHSCOPE_API_KEY`、平台 Cookie 或任何 `VITE_*` 密钥。
 详细说明见 [`docs/LOCAL-SETUP.md`](./docs/LOCAL-SETUP.md)。

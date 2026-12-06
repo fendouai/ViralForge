@@ -322,7 +322,7 @@ machine-readable artifacts at every step.
 | Surface | What the agent gets | Entry point |
 | --- | --- | --- |
 | **Skill** | Workflow rules, output style, guardrails | [`skills/viralforge/SKILL.md`](./skills/viralforge/SKILL.md) |
-| **MCP** | `list_cases`, `get_case`, `analyze_video`, `build_project` | [`mcp/server.mjs`](./mcp/server.mjs) |
+| **MCP** | `list_cases`, `get_case`, `analyze_video`, `build_project`, `publish_variant` (optional) | [`mcp/server.mjs`](./mcp/server.mjs) |
 | **CLI** | Deterministic local analysis and reports | `viralforge analyze / report / render` |
 | **Artifacts** | DNA JSON, VFML project, variants CSV, cost ledger | `dna.json`, `project.vfml.json` |
 
@@ -375,6 +375,38 @@ viralforge cases
 viralforge render glow
 ```
 
+### Optional: publish variants for a real A/B test
+
+`publish_variant` (MCP) and `viralforge publish` (CLI) post one rendered variant to TikTok, Reels,
+Shorts and other platforms through [Upload-Post](https://www.upload-post.com). Off by default: it
+needs `UPLOAD_POST_API_KEY` and `UPLOAD_POST_USER` in the server/CLI env (never a `VITE_*` variable),
+shows a preview first and only posts on `confirm: true` / `--yes`. Every post asks for the
+AI-generated disclosure and carries the variant id as `external_id`, so results map back to the
+variant matrix. Each request has a deadline; if an upload times out or its outcome is unknown, the
+tool checks the status by `request_id` and never posts again on its own.
+
+What the AI disclosure does depends on the platform (per Upload-Post's
+[AI content labeling guide](https://docs.upload-post.com/guides/ai-content-labeling)); the preview
+lists it for the selected platforms:
+
+| Platform | Field sent | Effect |
+| --- | --- | --- |
+| TikTok | `is_ai_generated` → `is_aigc` | "Creator labeled as AI-generated" tag (Direct Post) |
+| YouTube | `is_ai_generated` → `containsSyntheticMedia` | Altered/synthetic content disclosure |
+| Instagram | `is_ai_generated` | Flag stored on the post; Meta decides how the "AI info" label is shown |
+| X | `is_ai_generated` → `made_with_ai` | AI-generated media disclosure |
+| Facebook | `facebook_is_ai_generated` | AI label on Reels only |
+| Threads, LinkedIn, Pinterest, Bluesky | none | No API-level label; some platforms auto-label C2PA/IPTC metadata |
+
+`--private` / `visibility: "private"` is only accepted for TikTok (`SELF_ONLY`) and YouTube
+(`private`); any other platform in the selection is rejected before the preview. `--schedule` takes
+ISO-8601 (with an offset, or a local time plus an IANA `--timezone`), in the future and at most 365
+days ahead.
+
+```bash
+viralforge publish ./out/g3.mp4 --variant g3 --title "<variant hook>" --platforms tiktok,youtube --yes
+```
+
 ---
 
 ## Quickstart
@@ -418,6 +450,7 @@ node cli/viralforge.mjs report dna.json
 | Python 3.9+ / numpy / opencv-python-headless | Optional | `viralforge analyze` |
 | Chromium (Playwright) | Optional | `npm run render`, E2E tests |
 | Model / platform API keys | No | — |
+| Upload-Post API key | Optional | `publish_variant` / `viralforge publish` only (server/CLI env) |
 
 The app never reads `OPENAI_API_KEY`, `DASHSCOPE_API_KEY`, platform cookies, or any `VITE_*` secret.
 Setup and troubleshooting: [`docs/en/LOCAL-SETUP.md`](./docs/en/LOCAL-SETUP.md).
