@@ -11,9 +11,12 @@ No state changes from the December 5 snapshot. These are submission counts, not 
 
 ## ViralForge repository
 
-- [PR #6](https://github.com/fendouai/ViralForge/pull/6): reviewed revision `add411c` in an isolated worktree. The mocked publishing adapter tests passed; previous private-platform restrictions, request deadlines and regular-file validation are implemented. No real uploads or credentialed provider tests were performed.
-- Changes requested: invalid UTC offsets `+99:99` and `+24:00` pass the schedule preview. `Date.parse()` returns `NaN`, bypassing both range comparisons. Requested offset-component validation, `Number.isFinite(at)` and regression cases proving rejection before fetch. PR remains unmerged.
-- [Issue #5](https://github.com/fendouai/ViralForge/issues/5): posted the review outcome and kept open pending the correction and follow-up review.
+- [PR #6](https://github.com/fendouai/ViralForge/pull/6) is **merged**, commit `96be11a4866ca2069f62a06d51f54ffe665db34c` (2026-12-06 15:11 Asia/Shanghai).
+- Maintainer corrections reject invalid numeric UTC offsets and non-finite schedule dates, and require literal boolean `confirm: true` before publishing. Added 12 regression checks covering invalid/valid offsets and non-boolean confirmation values.
+- Synced the contributor branch with current main, verified the final head, approved it and squash-merged using a head-commit guard.
+- Validation: typecheck/build, README 31/31, browser smoke 29/29, media, MCP and 68 publishing adapter checks passed. The complete `npm run test:all` suite passed using the existing Anaconda Python environment with numpy/OpenCV. An initial default-Python run failed analysis because dependencies were unavailable there; it was resolved by selecting the dependency-equipped environment.
+- Provider AI-disclosure field names were cross-checked against its official guide. Publishing requests in tests were mocked; no real uploads or credentialed platform calls were made.
+- [Issue #5](https://github.com/fendouai/ViralForge/issues/5) was **automatically closed** by the merged PR. The publishing adapter remains optional and preview-first.
 
 ## Whiteboard AI Tutor repository
 
