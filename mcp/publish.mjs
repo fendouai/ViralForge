@@ -288,7 +288,7 @@ async function pollStatus(plan, query, deps) {
 export async function publishVariant(input, deps = {}) {
   const env = deps.env ?? process.env;
   const plan = planPublish(input, env, deps.now ?? Date.now());
-  if (!input.confirm) {
+  if (input.confirm !== true) {
     return {
       status: 'preview',
       plan,

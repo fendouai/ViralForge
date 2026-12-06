@@ -56,6 +56,13 @@ const posts = (calls) => calls.filter((call) => call.init.method === 'POST').len
   );
 }
 
+// Only literal boolean true may authorize publication, even for malformed MCP arguments.
+for (const confirm of ['false', 'true', 1]) {
+  const { fetch, calls } = mockFetch([]);
+  const result = await publishVariant({ ...INPUT, confirm }, { fetch, env: {} });
+  assert(`non-boolean confirmation stays preview: ${confirm}`, result.status === 'preview' && calls.length === 0);
+}
+
 // No key -> clear error, no request.
 {
   const { fetch, calls } = mockFetch([]);
