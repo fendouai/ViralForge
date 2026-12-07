@@ -7,6 +7,8 @@
 
 ## Latest Awesome campaign status · 2026-12-05
 
+[Confirmed directory listings and latest PR status · 2026-12-07](AWESOME-CONFIRMED-LISTINGS-2026-12-07.md): ViralForge 8 directories; Whiteboard AI Tutor 4 directories.
+
 [Confirmed directory listings and latest PR status · 2026-12-06](AWESOME-CONFIRMED-LISTINGS-2026-12-06.md): ViralForge 8 directories; Whiteboard AI Tutor 3 directories.
 
 Both ViralForge and Whiteboard AI Tutor have reached **100 cumulative submission PRs each**, across 100 target repositories per project. Submission is not acceptance.
