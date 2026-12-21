@@ -1,0 +1,856 @@
+[
+  {
+    "repo": "suncloudsmoon/awesome-open-source-ai",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/suncloudsmoon/awesome-open-source-ai/pull/23",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "4cbaeb9795204e209cc0e5e9bd24ca268c71f32f",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "tejasrsuthar/awesome-ai-tools",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/tejasrsuthar/awesome-ai-tools/pull/58",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "a6cb22b95ca2f3d0b363ebc27149a6d9c891e98b",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "BehiSecc/awesome-claude-skills",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/BehiSecc/awesome-claude-skills/pull/2298",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "e3a7ace89e0e7d804c5b5d1c7603fabc3638eea1",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "kenryu42/awesome-claude-skills",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/kenryu42/awesome-claude-skills/pull/45",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "e8dc2668f190432d22434e8e6bd17261ddab350a",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": {
+              "state": "SUCCESS"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "sandipan1/awesome-claude-skills",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/sandipan1/awesome-claude-skills/pull/41",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "afb1935e55d8b0f2b2077ec2b2c25a0c0b0db435",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "jakemeany523/awesome-llm-evaluation",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/jakemeany523/awesome-llm-evaluation/pull/14",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "a2cf31a085c1539001bf801ef1ca42374378e483",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "priyathamkat/Awesome-LLM-Evaluation",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/priyathamkat/Awesome-LLM-Evaluation/pull/13",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "09baabff737353642a48b6f635b3fe6d18583dfa",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "0xAgentDev/awesome-ai-tools",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/0xAgentDev/awesome-ai-tools/pull/44",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "46799ee8d13f25f86a1b778150f7d3ae599535fe",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": {
+              "state": "SUCCESS"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "openteams-ai/awesome-open-source-ai",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/openteams-ai/awesome-open-source-ai/pull/26",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "c6ed0c5eda95119bc57a1b2327508222e7972a32",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "MetythornPenn/awesome-ai",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/MetythornPenn/awesome-ai/pull/7",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "18a8910312bf2fa1409fca93cc0197492c696dd8",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "dair-ai/AI-Product-Index",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/dair-ai/AI-Product-Index/pull/40",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "5681289176f60c50721bcdced6b1536fbcdaa423",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "yhq927/awesome-ai-tools-cn",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/yhq927/awesome-ai-tools-cn/pull/8",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "155e741a6c5fdd05232f71668f842ca85035ca07",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "appnzee/Awesome-AI",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/appnzee/Awesome-AI/pull/50",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "260402ab285fd1b93cef1271b4ef4686c0fe7a67",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "ai-agents-simplified/Awesome-AI-Tools",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/ai-agents-simplified/Awesome-AI-Tools/pull/31",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "d93ac315081b950dd1b9e67a2d8b86b4bc0da303",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "feraco/Awesome-AI-Tools-for-teachers",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/feraco/Awesome-AI-Tools-for-teachers/pull/4",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "b95e2fc9c0a2f87630d045c8643a255e21c75d58",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "weibifan/ai-tutor-awesome",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/weibifan/ai-tutor-awesome/pull/3",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "0cda8254f6fea2085c37f4c01f497766907fa026",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "houwq728/awesome-ai-learning-projects",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/houwq728/awesome-ai-learning-projects/pull/3",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "d73fd2313a88749f11b8a224d8ac3c96f7ed6332",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "philipbankier/awesome-agent-skills",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/philipbankier/awesome-agent-skills/pull/201",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "1d80f3b826e96a20e9acd8bd02920299f1330ec1",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "aloth/awesome-ai-agents",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/aloth/awesome-ai-agents/pull/248",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "6bf49cde62ceabbf994367412cde987367ba8215",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": {
+              "state": "SUCCESS"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "kodustech/awesome-agent-skills",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/kodustech/awesome-agent-skills/pull/258",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "57ac0e5a3594ef9b08fe23bc6e8544176d07bfe0",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": {
+              "state": "SUCCESS"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "itgoyo/awesome-agent-skills",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/itgoyo/awesome-agent-skills/pull/52",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "f89740c2e1998be810d55437ca09a57cef15e293",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "Ezeafk/awesome-agent-skills",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/Ezeafk/awesome-agent-skills/pull/116",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "348cfdde23718dea611f0474b1ce896cb86148ac",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "sajadh76/awesome-AI-tools",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/sajadh76/awesome-AI-tools/pull/396",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "75cfd696faf0974ba08f8613200d915111f5b89c",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": {
+              "state": "SUCCESS"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "LinuxSuRen/awesome-ai",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/LinuxSuRen/awesome-ai/pull/217",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "0c935168815403add93e21d139399fb279e5913c",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "swiftsimplify/awesome-open-source-ai-tools",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/swiftsimplify/awesome-open-source-ai-tools/pull/21",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "830d2d352d153c42b5efd232c8f4f307fe7fe982",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "walkinglabs/awesome-harness-engineering",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/walkinglabs/awesome-harness-engineering/pull/262",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "64796a87f0202687d499bbcf90057cf841d0b546",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "mohabdelkarim/awesome-ai-resources",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/mohabdelkarim/awesome-ai-resources/pull/20",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "4c6717d566ff8a1115a1f326b61f311c0bf78249",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "filipecalegario/awesome-generative-ai",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/filipecalegario/awesome-generative-ai/pull/974",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "eda2f6d0d6361d99d63b37e769751d45a79af3da",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "ai-boost/awesome-harness-engineering",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/ai-boost/awesome-harness-engineering/pull/813",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "81bc787026c8704db5e4f25dedcd80fbf9216d42",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "benchflow-ai/awesome-evals",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/benchflow-ai/awesome-evals/pull/219",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "427dd138663460ed8fbef5cf179e4697f413b8d7",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": {
+              "state": "SUCCESS"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "qw3r1y/awesome-ai-collection",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/qw3r1y/awesome-ai-collection/pull/18",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "d784fffaa6520f5a66f205eee6a46da1c219d9e5",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "skillmatic-ai/awesome-agent-skills",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/skillmatic-ai/awesome-agent-skills/pull/315",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "a23860dc9bacaaf0dfec9b700cf3c41cc0e23994",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "yibie/Awesome-Claude-Skills",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/yibie/Awesome-Claude-Skills/pull/32",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "449d37f4282602dfdacc90263411c19e5a253585",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "iskandaryv/awesome-claude-skills",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/iskandaryv/awesome-claude-skills/pull/22",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "bf2131852d5fa7343759657a115c2d57366f4aa4",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": {
+              "state": "SUCCESS"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "shishirui/awesome-claude-skills-zh",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/shishirui/awesome-claude-skills-zh/pull/30",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "55fe24e8d648b015f02c129e57726cf6d069c84b",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "maggie00214/awesome-claude-skills-zh-tw",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/maggie00214/awesome-claude-skills-zh-tw/pull/4",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "edb016ada3f3aaf7737b2fd7a169fe357d7b904c",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "re50urces/Awesome-AI",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/re50urces/Awesome-AI/pull/180",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "7bc812ac066c3cb79e2931b42deac331288fc02a",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "AlexKuchkov/awesome-ai-tools",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/AlexKuchkov/awesome-ai-tools/pull/77",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "39cb4518ff8ecdc96dcb6e8d1c6be23bb15c9ed0",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "Jordan-type/awesome-open-source-ai",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/Jordan-type/awesome-open-source-ai/pull/4",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "6bcbeac7b06017ea20215b721213c32d9d2edb84",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": {
+              "state": "SUCCESS"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "zelalemgetahun9374/Awesome-AI-resources",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/zelalemgetahun9374/Awesome-AI-resources/pull/5",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "3ed9f6438bb9144aff4ad63c72f02ecf38c5e79d",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "h9-tec/Awesome_ai_learning",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/h9-tec/Awesome_ai_learning/pull/3",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "c8ffa6e52ef7ed121af17b132df93a9578c9b198",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": {
+              "state": "PENDING"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "danishi/awesome-generative-ai-use-case",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/danishi/awesome-generative-ai-use-case/pull/3",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "715b0f0af43c45079412ee132afdf90eaba9cfcb",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "Norrisont/awesome-ai-education",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/Norrisont/awesome-ai-education/pull/6",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent to AI Tutors & Learning Assistants",
+    "headRefOid": "8556f257b30245ee007e07678da9f620f639abe1",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "repo": "submitaitools/awesome-ai-tools-education",
+    "project": "Lynote AI Study Agent",
+    "url": "https://github.com/submitaitools/awesome-ai-tools-education/pull/11",
+    "status": "submitted",
+    "state": "OPEN",
+    "mergedAt": null,
+    "title": "Add Lynote AI Study Agent",
+    "headRefOid": "acf8a2cb18f8c5ea8c27dda480aff5c5c4b9272f",
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  }
+]

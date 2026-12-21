@@ -1,0 +1,10 @@
+__pycache__/
+*.log
+*__*.json
+audit*.py
+batch*.py
+submit.py
+verify.py
+build-report.py
+existing*.json
+search-verification.json
