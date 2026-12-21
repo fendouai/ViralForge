@@ -8,3 +8,13 @@ verify.py
 build-report.py
 existing*.json
 search-verification.json
+continue*.py
+prepare*.py
+submit-*.py
+ready-*.json
+final-batch.py
+fix-mert-index.py
+search-more.py
+*-candidates.json
+extra-tools.json
+mrkomil-submit.py
