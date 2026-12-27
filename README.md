@@ -25,6 +25,7 @@
   <img alt="Agent native" src="https://img.shields.io/badge/agent--native-MCP%20%2B%20Skill-C9FF3D?style=flat-square" />
   <img alt="Status" src="https://img.shields.io/badge/status-v0.1.0-8E9088?style=flat-square" />
   <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-FF5A2B?style=flat-square" />
+  <a href="https://nipunaranasinghe.github.io/awesome-ai-agents/#creative-agents?q=ViralForge"><img alt="Featured in Awesome AI Agents" src="https://img.shields.io/badge/Featured_in-Awesome_AI_Agents-2ea44f?style=flat-square" /></a>
 </p>
 
 <p align="center">
