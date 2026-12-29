@@ -71,15 +71,14 @@ npm run test:mcp
 
 ## Keys are only needed when you connect real models
 
-Model calls are not implemented in v0.1. When you connect a real provider, the key must live in a
-server-side worker, never in the front end:
+Keep real model keys in a server or CLI process. The browser demo still needs none.
 
 - Video generation: Seedance, Kling, Wan2.2 and similar providers.
 - Images: Flux, GPT Image, Seedream.
 - ASR: WhisperX (runs locally, no key required).
 - Platform link ingestion: prefer local uploads to avoid platform-terms risk.
 
-Until a provider adapter exists, do **not** put keys in `.env` or `VITE_*` variables. Front-end
+Do **not** put keys in `.env` or `VITE_*` variables. Front-end
 environment variables are bundled into the browser payload, which makes them public.
 
 ## FAQ
@@ -98,3 +97,29 @@ directly.
 The local demo does not. For a public deployment, the static site can live on Vercel or Cloudflare
 Pages; re-rendering needs a separate Node + FFmpeg + Chromium worker and cannot run on pure static
 hosting.
+
+## Generate one dirty shot
+
+Export a portrait VFML 0.1 project from Studio. Edit the target shot's `visual` to describe the
+motion and set `dirty` to `true`. Keep `meta.aiDisclosure` enabled. Select a first frame you own
+or have licensed. No face swaps. Preview locally with no key or network access.
+
+```bash
+node cli/viralforge.mjs shot project.json --id s3 --frame product.png --seconds 7
+```
+
+To order a **paid** silent 720p take, set `DEFTROUTER_API_KEY` only in the CLI environment.
+Install FFmpeg with drawtext, a font and libx264. Adding **both** `--yes --max-usd 0.65` to the
+preview command uploads the frame and sends the visual prompt to [Seedance 2.0 Fast](https://deftrouter.com/help#seedance-2.0-fast)
+via Deftrouter. It checks the quote against your limit before submitting once. Save the JSON
+receipt with its task ID. `quotedUsd` is an estimate. Check Task Logs for the actual charge.
+
+```bash
+node cli/viralforge.mjs shot --resume "$TASK_ID" --out s3.mp4
+```
+
+Replace `$TASK_ID` with the returned ID. Repeat only this read-only command while pending or if
+the download fails. If submission was interrupted before an ID arrived, check Task Logs before
+ordering again. The CLI adds an on-frame AI label and MP4 comment. It leaves the project and
+other shots alone. Choose 4–15 whole seconds of source footage and trim it to the word range
+in your editor. The CLI does not reflow the timeline, verify product consistency or publish.

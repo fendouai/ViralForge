@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { shot } from './shot.mjs';
 import { publishVariant } from '../mcp/publish.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -21,6 +22,9 @@ Usage:
   viralforge report <dna.json>                  Print a Markdown report card
   viralforge cases                              List demo cases
   viralforge render <case-id>                   Re-render a demo film (needs dev server)
+  viralforge shot <project.json> --id <shot> --frame <image> --seconds <4–15>
+                     [--yes --max-usd <limit>]    Preview locally or order one dirty shot
+  viralforge shot --resume <task-id> --out <file.mp4>  Check or retrieve a paid shot
   viralforge publish <video> --variant <id> --title <hook> --platforms tiktok,youtube
                      [--description <text>] [--schedule <ISO-8601>] [--timezone <IANA>]
                      [--private] [--yes]          Optional: publish one variant via Upload-Post
@@ -150,6 +154,12 @@ function main() {
   if (command === 'analyze') return analyze(args);
   if (command === 'report') return report(args);
   if (command === 'render') return render(args);
+  if (command === 'shot') {
+    return shot(args).then(result => console.log(JSON.stringify(result, null, 2))).catch(err => {
+      console.error(err.message);
+      process.exitCode = 1;
+    });
+  }
   if (command === 'publish') return publish(args);
   if (command === 'cases') {
     for (const item of CASES) {

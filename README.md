@@ -450,6 +450,7 @@ node cli/viralforge.mjs report dna.json
 | Python 3.9+ / numpy / opencv-python-headless | Optional | `viralforge analyze` |
 | Chromium (Playwright) | Optional | `npm run render`, E2E tests |
 | Model / platform API keys | No | — |
+| Deftrouter API key | Optional | [One dirty VFML shot](docs/en/LOCAL-SETUP.md#generate-one-dirty-shot) via the CLI only |
 | Upload-Post API key | Optional | `publish_variant` / `viralforge publish` only (server/CLI env) |
 
 The app never reads `OPENAI_API_KEY`, `DASHSCOPE_API_KEY`, platform cookies, or any `VITE_*` secret.

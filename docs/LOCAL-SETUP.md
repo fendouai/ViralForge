@@ -70,7 +70,7 @@ npm run test:mcp
 
 ## 以后接真实模型时才需要 Key
 
-当前没有实现模型调用。未来接真实生成时，Key 只应存在于服务端 / 本地 worker，
+浏览器演示仍然无需密钥。模型密钥只应存在于服务端或本地命令行进程，
 不要写进前端：
 
 - 视频生成：Seedance / 可灵 / Wan2.2 等 provider；
@@ -78,7 +78,7 @@ npm run test:mcp
 - ASR：WhisperX（可本地跑，无需 Key）；
 - 平台链接下载：优先本地上传，避免平台条款风险。
 
-在 provider adapter 落地前，**不要**把任何 Key 写进 `.env` 或 `VITE_*`：
+**不要**把任何 Key 写进 `.env` 或 `VITE_*`：
 前端环境变量会被打包进浏览器产物，等于公开。
 
 ## 常见问题
@@ -95,3 +95,28 @@ Node 26 的 npm 会拦截安装脚本；本项目已能正常构建。若构建�
 **需要公网链接？**
 本地 demo 不需要。要公网部署时，静态站点可放 Vercel / Cloudflare Pages；
 重新渲染需要独立 Node + FFmpeg + Chromium worker，不能跑在纯静态托管上。
+
+## 重做单条已修改镜头
+
+从工作台导出 9:16 的 VFML 0.1 工程。将目标镜头的 `visual` 改成动作提示词，
+设 `dirty` 为 `true`，保留 `meta.aiDisclosure`。只使用自有或获授权的首帧，禁止换脸。
+以下命令只在本地预览，无需密钥。
+
+```bash
+node cli/viralforge.mjs shot project.json --id s3 --frame product.png --seconds 7
+```
+
+如需**付费生成**，请安装含 drawtext、可用字体和 libx264 的 FFmpeg，
+仅在命令行进程中设置 `DEFTROUTER_API_KEY`。给预览命令加上 `--yes --max-usd 0.65`
+才会上传首帧并发送动作提示词。Deftrouter 的 [Seedance 2.0 Fast](https://deftrouter.com/help#seedance-2.0-fast)
+报价不高于指定金额时提交一次，生成 720p 无声素材。保存返回的 JSON 和任务 ID。
+`quotedUsd` 是报价，实际扣款请查看任务记录。
+
+```bash
+node cli/viralforge.mjs shot --resume "$TASK_ID" --out s3.mp4
+```
+
+将 `$TASK_ID` 换成任务 ID。排队中或下载中断时只重复这一条查询和下载命令。
+提交中断未收到 ID 时先查任务记录。成片含画面和元数据 AI 标识。
+工程与其他镜头保持不变。请指定 4 至 15 整秒的素材时长，再按词段手动裁剪。
+命令不会重排时间轴、核验产品一致性或发布。
