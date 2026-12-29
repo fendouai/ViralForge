@@ -399,6 +399,7 @@ node cli/viralforge.mjs report dna.json
 | Python 3.9+ / numpy / opencv-python-headless | 可选 | `viralforge analyze` |
 | Chromium（Playwright） | 可选 | 重新渲染、E2E 测试 |
 | 模型 / 平台 API Key | 否 | — |
+| Deftrouter API Key | 可选 | 仅 CLI [重做单条已修改镜头](docs/LOCAL-SETUP.md#重做单条已修改镜头) |
 | Upload-Post API Key | 可选 | 仅 `publish_variant` / `viralforge publish`（服务端 / CLI 环境变量） |
 
 代码不读取 `OPENAI_API_KEY`、`DASHSCOPE_API_KEY`、平台 Cookie 或任何 `VITE_*` 密钥。
